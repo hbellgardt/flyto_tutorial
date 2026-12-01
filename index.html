@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Fly to a location</title>
+    <meta property="og:description" content="Use flyTo to smoothly interpolate between locations." />
+    <meta property="og:category" content="Camera & Animation" />
+    <meta property="og:order" content="1" />
+    <meta property="og:created" content="2025-06-25" />
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css' />
+
+    <style>
+        body { margin: 0; padding: 0; }
+        html, body, #map { height: 100%; }
+    </style>
+</head>
+<body>
+<style>
+    #fly {
+        display: block;
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translate(-50%);
+        width: 50%;
+        height: 40px;
+        padding: 10px;
+        border: none;
+        border-radius: 3px;
+        font-size: 12px;
+        text-align: center;
+        color: #fff;
+        background: #ee8a65;
+    }
+</style>
+<div id="map"></div>
+<br />
+<button id="fly">Fly</button>
+<script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs';
+
+// Box um Graz: [West, Süd, Ost, Nord]
+const bounds = [15.33, 47.00, 15.53, 47.14];
+
+const map = new maplibregl.Map({
+    container: 'map',
+    style: 'https://tiles.openfreemap.org/styles/bright',
+    center: [15.4395, 47.0707], // Graz
+    zoom: 12
+});
+
+document.getElementById('fly').addEventListener('click', () => {
+    const [west, south, east, north] = bounds;
+    map.flyTo({
+        center: [
+            west + Math.random() * (east - west),
+            south + Math.random() * (north - south)
+        ],
+        zoom: 14,          // optional: beim Flug näher heranzoomen
+        essential: true
+    });
+});
+</script>
+</body>
+</html>
