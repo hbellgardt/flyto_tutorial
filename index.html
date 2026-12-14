@@ -40,13 +40,13 @@
 <script type="module">
     import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs';
 
-// Box um Graz: [West, Süd, Ost, Nord]
+// Box around Graz: [West, South, East, North]
 const bounds = [15.33, 47.00, 15.53, 47.14];
 
 const map = new maplibregl.Map({
     container: 'map',
     style: 'https://tiles.openfreemap.org/styles/bright',
-    center: [15.4395, 47.0707], // Graz
+    center: [15.4395, 47.0707], // MapLibre uses [lon, lat] 
     zoom: 12
 });
 
@@ -57,7 +57,7 @@ document.getElementById('fly').addEventListener('click', () => {
             west + Math.random() * (east - west),
             south + Math.random() * (north - south)
         ],
-        zoom: 14,          // optional: beim Flug näher heranzoomen
+        zoom: 14,          // experiment with different zoom levels etc.
         essential: true
     });
 });
